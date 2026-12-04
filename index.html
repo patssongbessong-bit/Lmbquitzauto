@@ -12,8 +12,23 @@ body { background-color: black; color: yellow; }
   </style></head>
   <body>
     <h1>Bienvenue sur LMB Quitz Auto</h1>
-    <button style="background-color: yellow; color: black; padding: 15px; border-radius: 10px;">Commencer les cours</button>
+
+   <button style="background-color: yellow; color: black; padding: 15px; border-radius: 10px;"
+ onclick="document.getElementById('lecon1').hidden = false"
+  >Commencer les cours</button>
     <p>Apprenez le code de la route avec nous.</p>
-  </body>
+  
+  
+<div id="lecon1" hidden>
+  <h2>Leçon 1 : Les panneaux de signalisation</h2>
+  <p>Bienvenue dans votre premier cours LMB Quitz Auto !</p>
+  <p>Le panneau STOP signifie : arrêt obligatoire.</p>
+  <p>Le panneau triangulaire annonce généralement un danger.</p>
+  <p>Le panneau rond à bord rouge indique généralement une interdiction.</p>
+</div>
+    
+</body>
+
+
 </html>
 
