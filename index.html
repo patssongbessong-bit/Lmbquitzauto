@@ -55,3 +55,133 @@ body { background-color: black; color: yellow; }
   </body>
 </html>
 
+<!-- LMB QUITZ AUTO : PREMIER QUIZ -->
+<section id="lmb-quiz" style="background:#111;color:#ffd700;padding:20px;margin-top:25px;border:2px solid #ffd700;border-radius:12px;font-family:Arial,sans-serif;">
+  <h2>🚗 LMB Quitz Auto</h2>
+  <h3>Quiz 1 : Panneaux de signalisation</h3>
+  <p>Répondez aux 3 questions pour tester vos connaissances.</p>
+  <div id="lmb-question"></div>
+  <div id="lmb-options"></div>
+  <p id="lmb-feedback" aria-live="polite"></p>
+  <p id="lmb-score"></p>
+  <button id="lmb-restart" type="button" style="display:none;">Recommencer le quiz</button>
+</section>
+
+<script>
+(function () {
+  const questions = [
+    {
+      question: "Que devez-vous faire devant un panneau STOP ?",
+      answers: [
+        "Ralentir sans s'arrêter",
+        "Marquer un arrêt complet",
+        "Klaxonner puis continuer"
+      ],
+      correct: 1,
+      explanation: "Le STOP impose un arrêt complet. Vous devez céder le passage avant de repartir."
+    },
+    {
+      question: "Que signale généralement un panneau triangulaire à bord rouge ?",
+      answers: [
+        "Un danger",
+        "Une obligation",
+        "Une zone de stationnement"
+      ],
+      correct: 0,
+      explanation: "Un triangle à bord rouge annonce généralement un danger."
+    },
+    {
+      question: "Que signifie le panneau italien Divieto di accesso ?",
+      answers: [
+        "Stationnement autorisé",
+        "Entrée interdite",
+        "Route prioritaire"
+      ],
+      correct: 1,
+      explanation: "Ce panneau indique une entrée interdite dans le sens concerné."
+    }
+  ];
+
+  const questionBox = document.getElementById("lmb-question");
+  const optionsBox = document.getElementById("lmb-options");
+  const feedbackBox = document.getElementById("lmb-feedback");
+  const scoreBox = document.getElementById("lmb-score");
+  const restartButton = document.getElementById("lmb-restart");
+
+  let current = 0;
+  let score = 0;
+
+  function styleButton(button) {
+    button.style.cssText =
+      "display:block;width:100%;padding:13px;margin:10px 0;background:#ffd700;color:#111;border:0;border-radius:8px;font-weight:bold;cursor:pointer;";
+  }
+
+  function showQuestion() {
+    feedbackBox.textContent = "";
+    optionsBox.replaceChildren();
+
+    if (current >= questions.length) {
+      questionBox.textContent = "Examen terminé !";
+      scoreBox.textContent = "Votre note : " + score + " / " + questions.length;
+      feedbackBox.textContent =
+        score === questions.length
+          ? "Félicitations ! Toutes les réponses sont correctes."
+          : "Continuez à apprendre et réessayez.";
+      restartButton.style.display = "block";
+      return;
+    }
+
+    const item = questions[current];
+    questionBox.textContent =
+      "Question " + (current + 1) + " sur " + questions.length +
+      " : " + item.question;
+    scoreBox.textContent = "Score actuel : " + score;
+
+    item.answers.forEach(function (answer, index) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = answer;
+      styleButton(button);
+
+      button.addEventListener("click", function () {
+        const correct = index === item.correct;
+        if (correct) score++;
+
+        optionsBox.replaceChildren();
+        feedbackBox.textContent =
+          (correct ? "Bonne réponse ! " : "Réponse incorrecte. ") +
+          item.explanation;
+
+        const next = document.createElement("button");
+        next.type = "button";
+        next.textContent =
+          current === questions.length - 1
+            ? "Voir mon résultat"
+            : "Question suivante";
+        styleButton(next);
+
+        next.addEventListener("click", function () {
+          current++;
+          showQuestion();
+        });
+
+        optionsBox.appendChild(next);
+      });
+
+      optionsBox.appendChild(button);
+    });
+  }
+
+  restartButton.addEventListener("click", function () {
+    current = 0;
+    score = 0;
+    restartButton.style.display = "none";
+    showQuestion();
+  });
+
+  styleButton(restartButton);
+  showQuestion();
+})();
+</script>
+<!-- FIN DU QUIZ LMB -->
+
