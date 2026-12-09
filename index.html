@@ -1,229 +1,237 @@
+
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="UTF-8">
-  
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LMB Quitz Auto - Cameroun</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif;line-height:1.6}
+header{text-align:center;padding:35px 16px;background:#171717;border-bottom:3px solid #ffd400}
+h1,h2,h3{color:#ffd400}
+h1{font-size:30px;margin:8px 0}
+.logo{font-size:48px;font-weight:bold;color:#ffd400}
+.container{max-width:850px;margin:auto;padding:16px}
+.card{background:#202020;border:1px solid #5c5000;border-radius:15px;padding:20px;margin:18px 0}
+button{background:#ffd400;color:#111;border:0;border-radius:9px;padding:13px 17px;font-weight:bold;font-size:16px;cursor:pointer;margin:6px 4px 6px 0}
+button:disabled{opacity:.5}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:15px}
+nav button{font-size:14px}
+.hidden{display:none}
+.sign{text-align:center;margin:20px auto}
+.sign svg{max-width:180px}
+.option{display:block;width:100%;text-align:left;margin:10px 0}
+.correct{background:#a7e9a7}
+.wrong{background:#ffaaaa}
+.small{color:#ccc;font-size:14px}
+footer{text-align:center;padding:25px;color:#bbb}
+</style>
+</head>
+<body>
 
-   
-    <title>LMB Quitz Auto</title>
-  
-  <style>
-body { background-color: black; color: yellow; }
-  </style></head>
-  <body>
-    
-<!-- ACCUEIL LMB QUITZ AUTO -->
-<section id="accueil-lmb" style="font-family:Arial,sans-serif;background:#111;color:#ffd700;padding:24px 16px;text-align:center;border:2px solid #ffd700;border-radius:16px;margin-bottom:25px;">
+<header>
+<div class="logo">LMB</div>
+<h1>🚗 LMB QUITZ AUTO</h1>
+<p>Votre auto-école numérique</p>
+<p>🇨🇲 Formation au code de la route - Cameroun</p>
+</header>
 
-  <h1 style="font-size:30px;">🚗 LMB</h1>
-  <h2>QUITZ AUTO</h2>
-  <p>Votre auto-école numérique</p>
-  <p>🇨🇲 Cameroun | 🇮🇹 Italie</p>
+<nav>
+<button onclick="go('home')">Accueil</button>
+<button onclick="go('courses')">Cours</button>
+<button onclick="go('quiz')">Quiz</button>
+<button onclick="go('premium')">Premium</button>
+</nav>
 
-  <h3>Bienvenue dans votre espace de formation</h3>
-  <p>Apprenez le code de la route, entraînez-vous et préparez votre permis de conduire.</p>
+<main class="container">
 
-  <button type="button"
-    onclick="document.getElementById('lecon1').hidden=false;document.getElementById('lecon1').scrollIntoView({behavior:'smooth'});"
-    style="display:block;width:100%;padding:15px;margin:12px 0;background:#ffd700;color:#111;border:0;border-radius:10px;font-weight:bold;">
-    📚 COMMENCER LES COURS
-  </button>
-
-  <button type="button"
-    onclick="document.getElementById('lmb-quiz').scrollIntoView({behavior:'smooth'});"
-    style="display:block;width:100%;padding:15px;margin:12px 0;background:#ffd700;color:#111;border:0;border-radius:10px;font-weight:bold;">
-    📝 FAIRE UN QUIZ
-  </button>
-
-  <div style="padding:14px;margin:12px 0;border:1px solid #ffd700;border-radius:10px;">
-    🎓 EXAMENS BLANCS
-    <p>Disponible prochainement</p>
-  </div>
-
-  <div style="padding:14px;margin:12px 0;border:1px solid #ffd700;border-radius:10px;">
-    ⭐ ABONNEMENT PREMIUM
-    <p>3 cours gratuits pour commencer</p>
-    <p>Cameroun : 2 500 FCFA / mois</p>
-    <p>Italie : 4,99 € / mois</p>
-    <p>Activation prochainement</p>
-  </div>
-
-  <p style="font-size:12px;">LMB Quitz Auto — Apprendre, s'entraîner, réussir.</p>
-</section>
-<!-- FIN ACCUEIL LMB -->
-
-
-    <h1>Bienvenue sur LMB Quitz Auto</h1>
-
-   <button style="background-color: yellow; color: black; padding: 15px; border-radius: 10px;"
- onclick="document.getElementById('lecon1').hidden = false"
-  >Commencer les cours</button>
-    <p>Apprenez le code de la route avec nous.</p>
-  
-  
-<div id="lecon1" hidden>
-  <h2>Leçon 1 : Les panneaux de signalisation</h2>
-  <p>Bienvenue dans votre premier cours LMB Quitz Auto !</p>
-  <p>Le panneau STOP signifie : arrêt obligatoire.</p>
-  <p>Le panneau triangulaire annonce généralement un danger.</p>
-  <p>Le panneau rond à bord rouge indique généralement une interdiction.</p><div style="text-align:center; margin:20px;">
-
-  <h3>1. Segnale di STOP</h3>
-  <svg width="120" height="120" viewBox="0 0 120 120">
-    <polygon points="40,5 80,5 115,40 115,80 80,115 40,115 5,80 5,40"
-      fill="red" stroke="white" stroke-width="4"/>
-    <text x="60" y="67" text-anchor="middle"
-      font-size="25" font-weight="bold" fill="white">STOP</text>
-  </svg>
-  <p>Arresto obbligatorio.</p>
-  <h3>2. Segnale di pericolo</h3>
-  <svg width="120" height="120" viewBox="0 0 120 120">
-    <polygon points="60,8 112,105 8,105"
-      fill="white" stroke="red" stroke-width="9"
-      stroke-linejoin="round"/>
-    <text x="60" y="82" text-anchor="middle"
-      font-size="65" font-weight="bold" fill="black">!</text>
-  </svg>
-  <p>Attenzione: pericolo.</p>
-  <h3>3. Divieto di accesso</h3>
-  <svg width="120" height="120" viewBox="0 0 120 120">
-    <circle cx="60" cy="60" r="52" fill="red"/>
-    <rect x="12" y="48" width="96" height="24" fill="white"/>
-  </svg>
-  <p>Vietato l'accesso.</p>
-  </div>
-</h2>Bienvenue dans votre auto-école LMB Quitz Auto</h2> <p>3 cours gratuits pour commencer votre formation.</p>
+<section id="home">
+<div class="card">
+<h2>Bienvenue sur LMB Quitz Auto</h2>
+<p>Apprenez le code de la route avec des leçons illustrées, des exercices et des examens d'entraînement.</p>
+<button onclick="go('courses')">COMMENCER LES COURS</button>
+<button onclick="startQuiz()">FAIRE UN QUIZ</button>
 </div>
-  </body>
-</html>
-
-<!-- LMB QUITZ AUTO : PREMIER QUIZ -->
-<section id="lmb-quiz" style="background:#111;color:#ffd700;padding:20px;margin-top:25px;border:2px solid #ffd700;border-radius:12px;font-family:Arial,sans-serif;">
-  <h2>🚗 LMB Quitz Auto</h2>
-  <h3>Quiz 1 : Panneaux de signalisation</h3>
-  <p>Répondez aux 3 questions pour tester vos connaissances.</p>
-  <div id="lmb-question"></div>
-  <div id="lmb-options"></div>
-  <p id="lmb-feedback" aria-live="polite"></p>
-  <p id="lmb-score"></p>
-  <button id="lmb-restart" type="button" style="display:none;">Recommencer le quiz</button>
+<div class="card">
+<h3>Notre programme</h3>
+<p>1. Panneaux de signalisation</p>
+<p>2. Priorités et intersections</p>
+<p>3. Règles de circulation</p>
+<p>4. Dépassements</p>
+<p>5. Arrêt et stationnement</p>
+<p>6. Sécurité routière</p>
+<p>7. Connaissance du véhicule</p>
+<p>8. Examens blancs</p>
+<p class="small">Les trois premières leçons sont des démonstrations gratuites. Le manuel complet reste à développer.</p>
+</div>
 </section>
+
+<section id="courses" class="hidden">
+<h2>📚 Cours gratuits - Cameroun</h2>
+
+<div class="card">
+<h3>Leçon 1 : Le panneau STOP</h3>
+<div class="sign">
+<svg viewBox="0 0 160 160" width="160" aria-label="Panneau STOP">
+<polygon points="48,8 112,8 152,48 152,112 112,152 48,152 8,112 8,48" fill="#cf202b" stroke="white" stroke-width="6"/>
+<text x="80" y="94" font-size="39" fill="white" text-anchor="middle" font-weight="bold">STOP</text>
+</svg>
+</div>
+<p>Le panneau STOP impose un arrêt complet. Le conducteur doit céder le passage aux usagers prioritaires et ne repartir que lorsqu'il peut le faire sans danger.</p>
+<p><strong>Exemple :</strong> à une intersection à Douala, même si aucun véhicule n'arrive, le conducteur doit respecter l'arrêt obligatoire.</p>
+</div>
+
+<div class="card">
+<h3>Leçon 2 : Le panneau de danger</h3>
+<div class="sign">
+<svg viewBox="0 0 160 160" width="160" aria-label="Panneau de danger">
+<polygon points="80,10 150,140 10,140" fill="white" stroke="#d02020" stroke-width="12" stroke-linejoin="round"/>
+<text x="80" y="118" font-size="70" text-anchor="middle" fill="black" font-weight="bold">!</text>
+</svg>
+</div>
+<p>Un panneau triangulaire à bordure rouge avertit généralement d'un danger. Le symbole au centre précise sa nature.</p>
+<p><strong>Exemple :</strong> à l'approche d'un virage dangereux, adaptez votre vitesse et redoublez de vigilance.</p>
+</div>
+
+<div class="card">
+<h3>Leçon 3 : Sens interdit</h3>
+<div class="sign">
+<svg viewBox="0 0 160 160" width="160" aria-label="Sens interdit">
+<circle cx="80" cy="80" r="70" fill="#cf202b"/>
+<rect x="29" y="69" width="102" height="22" rx="3" fill="white"/>
+</svg>
+</div>
+<p>Ce panneau interdit d'entrer dans une voie par le côté où il est placé.</p>
+<p><strong>Exemple :</strong> si ce panneau se trouve à l'entrée d'une rue à Yaoundé, vous devez choisir un autre itinéraire autorisé.</p>
+</div>
+
+<button onclick="startQuiz()">PASSER AU QUIZ</button>
+</section>
+
+<section id="quiz" class="hidden">
+<div class="card">
+<h2>📝 Quiz d'entraînement</h2>
+<p id="progress"></p>
+<h3 id="question"></h3>
+<div id="answers"></div>
+<p id="feedback" aria-live="polite"></p>
+<button id="next" class="hidden" onclick="nextQuestion()">QUESTION SUIVANTE</button>
+<div id="result" class="hidden"></div>
+</div>
+</section>
+
+<section id="premium" class="hidden">
+<div class="card">
+<h2>⭐ Abonnement Premium</h2>
+<p>Trois cours de démonstration gratuits.</p>
+<p>Tarif prévu au Cameroun :</p>
+<h2>2 500 FCFA / mois</h2>
+<p>Leçons avancées, examens blancs, progression et certificats : fonctionnalités en préparation.</p>
+<p>Paiement Mobile Money, Orange Money et carte bancaire : non encore activé.</p>
+<button disabled>ABONNEMENT BIENTÔT DISPONIBLE</button>
+</div>
+<div class="card">
+<h3>Espaces élèves, enseignants et administration</h3>
+<p>Ces espaces sécurisés seront développés dans une prochaine version.</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+LMB Quitz Auto © 2026<br>
+Formation numérique - Version de démonstration
+</footer>
 
 <script>
-(function () {
-  const questions = [
-    {
-      question: "Que devez-vous faire devant un panneau STOP ?",
-      answers: [
-        "Ralentir sans s'arrêter",
-        "Marquer un arrêt complet",
-        "Klaxonner puis continuer"
-      ],
-      correct: 1,
-      explanation: "Le STOP impose un arrêt complet. Vous devez céder le passage avant de repartir."
-    },
-    {
-      question: "Que signale généralement un panneau triangulaire à bord rouge ?",
-      answers: [
-        "Un danger",
-        "Une obligation",
-        "Une zone de stationnement"
-      ],
-      correct: 0,
-      explanation: "Un triangle à bord rouge annonce généralement un danger."
-    },
-    {
-      question: "Que signifie le panneau italien Divieto di accesso ?",
-      answers: [
-        "Stationnement autorisé",
-        "Entrée interdite",
-        "Route prioritaire"
-      ],
-      correct: 1,
-      explanation: "Ce panneau indique une entrée interdite dans le sens concerné."
-    }
-  ];
+const questions=[
+["Que signifie le panneau STOP ?",["Ralentir seulement","Arrêt complet obligatoire","Klaxonner"],1,"Le STOP impose un arrêt complet."],
+["Faut-il s'arrêter au STOP si la route est vide ?",["Oui","Non","Seulement la nuit"],0,"L'arrêt reste obligatoire."],
+["Quand repartir après un STOP ?",["Sans regarder","Après avoir cédé le passage et vérifié la sécurité","Après un coup de klaxon"],1,"Il faut respecter les priorités."],
+["Quelle forme caractérise généralement les panneaux de danger ?",["Triangle","Carré","Octogone"],0,"Le triangle à bordure rouge avertit généralement d'un danger."],
+["Que faire à l'approche d'un danger ?",["Accélérer","Rester inattentif","Adapter sa conduite"],2,"Il faut adapter sa vitesse et rester vigilant."],
+["Que précise le dessin d'un panneau de danger ?",["La nature du danger","Le prix du carburant","La destination"],0,"Le symbole indique la nature du danger."],
+["Que signifie le panneau rouge avec une barre blanche ?",["Parking","Sens interdit","Arrêt de bus"],1,"Il interdit d'entrer par ce côté de la voie."],
+["Peut-on entrer dans une rue signalée par un sens interdit ?",["Oui","Non","Si on est pressé"],1,"L'entrée est interdite."],
+["Que faire devant un sens interdit ?",["Continuer","Klaxonner","Choisir une voie autorisée"],2,"Il faut emprunter un itinéraire autorisé."]
+];
 
-  const questionBox = document.getElementById("lmb-question");
-  const optionsBox = document.getElementById("lmb-options");
-  const feedbackBox = document.getElementById("lmb-feedback");
-  const scoreBox = document.getElementById("lmb-score");
-  const restartButton = document.getElementById("lmb-restart");
+let current=0;
+let score=0;
+let answered=false;
 
-  let current = 0;
-  let score = 0;
+function go(page){
+["home","courses","quiz","premium"].forEach(id=>{
+document.getElementById(id).classList.toggle("hidden",id!==page);
+});
+window.scrollTo(0,0);
+}
 
-  function styleButton(button) {
-    button.style.cssText =
-      "display:block;width:100%;padding:13px;margin:10px 0;background:#ffd700;color:#111;border:0;border-radius:8px;font-weight:bold;cursor:pointer;";
-  }
+function startQuiz(){
+current=0;
+score=0;
+go("quiz");
+showQuestion();
+}
 
-  function showQuestion() {
-    feedbackBox.textContent = "";
-    optionsBox.replaceChildren();
+function showQuestion(){
+answered=false;
+document.getElementById("feedback").textContent="";
+document.getElementById("next").classList.add("hidden");
+document.getElementById("result").classList.add("hidden");
+document.getElementById("answers").innerHTML="";
 
-    if (current >= questions.length) {
-      questionBox.textContent = "Examen terminé !";
-      scoreBox.textContent = "Votre note : " + score + " / " + questions.length;
-      feedbackBox.textContent =
-        score === questions.length
-          ? "Félicitations ! Toutes les réponses sont correctes."
-          : "Continuez à apprendre et réessayez.";
-      restartButton.style.display = "block";
-      return;
-    }
+if(current>=questions.length){
+document.getElementById("question").textContent="Quiz terminé !";
+document.getElementById("progress").textContent="";
+document.getElementById("result").classList.remove("hidden");
+document.getElementById("result").innerHTML=
+"<h2>Votre score : "+score+" / "+questions.length+"</h2>"+
+"<p>"+(score>=7?"Très bon résultat !":"Continuez à réviser les leçons.")+"</p>";
+const retry=document.createElement("button");
+retry.textContent="RECOMMENCER LE QUIZ";
+retry.onclick=startQuiz;
+document.getElementById("result").appendChild(retry);
+return;
+}
 
-    const item = questions[current];
-    questionBox.textContent =
-      "Question " + (current + 1) + " sur " + questions.length +
-      " : " + item.question;
-    scoreBox.textContent = "Score actuel : " + score;
+const q=questions[current];
+document.getElementById("progress").textContent=
+"Question "+(current+1)+" sur "+questions.length;
+document.getElementById("question").textContent=q[0];
 
-    item.answers.forEach(function (answer, index) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = answer;
-      styleButton(button);
+q[1].forEach((answer,index)=>{
+const button=document.createElement("button");
+button.className="option";
+button.textContent=answer;
+button.onclick=()=>choose(index);
+document.getElementById("answers").appendChild(button);
+});
+}
 
-      button.addEventListener("click", function () {
-        const correct = index === item.correct;
-        if (correct) score++;
+function choose(index){
+if(answered)return;
+answered=true;
+const q=questions[current];
+const buttons=document.querySelectorAll("#answers button");
+buttons.forEach((button,i)=>{
+button.disabled=true;
+if(i===q[2])button.classList.add("correct");
+if(i===index&&i!==q[2])button.classList.add("wrong");
+});
+if(index===q[2])score++;
+document.getElementById("feedback").textContent=
+(index===q[2]?"Bonne réponse ! ":"Réponse incorrecte. ")+q[3];
+document.getElementById("next").textContent=
+current===questions.length-1?"VOIR MON SCORE":"QUESTION SUIVANTE";
+document.getElementById("next").classList.remove("hidden");
+}
 
-        optionsBox.replaceChildren();
-        feedbackBox.textContent =
-          (correct ? "Bonne réponse ! " : "Réponse incorrecte. ") +
-          item.explanation;
-
-        const next = document.createElement("button");
-        next.type = "button";
-        next.textContent =
-          current === questions.length - 1
-            ? "Voir mon résultat"
-            : "Question suivante";
-        styleButton(next);
-
-        next.addEventListener("click", function () {
-          current++;
-          showQuestion();
-        });
-
-        optionsBox.appendChild(next);
-      });
-
-      optionsBox.appendChild(button);
-    });
-  }
-
-  restartButton.addEventListener("click", function () {
-    current = 0;
-    score = 0;
-    restartButton.style.display = "none";
-    showQuestion();
-  });
-
-  styleButton(restartButton);
-  showQuestion();
-})();
+function nextQuestion(){
+current++;
+showQuestion();
+}
 </script>
-<!-- FIN DU QUIZ LMB -->
-
+</body>
+</html>
